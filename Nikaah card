@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Md Hussain & Nazia Gani — Engagement Ceremony</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy-dark: #380810;
+      --burgundy: #4E0D18;
+      --burgundy-light: #6E1625;
+      --ivory: #FAF5ED;
+      --ivory-warm: #F3E9D8;
+      --gold: #C5A059;
+      --gold-bright: #E5C47B;
+      --gold-dark: #9B7732;
+      --blush: #D9A7B0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #1A0508;
+      background-image: radial-gradient(circle at 50% 30%, #3D0B14 0%, #140306 100%);
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--burgundy-dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-arabic {
+      font-family: 'Amiri', serif;
+    }
+
+    /* Mobile Invitation Container */
+    .app-frame {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background-color: var(--ivory);
+      background-image: 
+        radial-gradient(rgba(197, 160, 89, 0.12) 1px, transparent 0),
+        radial-gradient(rgba(78, 13, 24, 0.04) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      position: relative;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(197, 160, 89, 0.3);
+      overflow-x: hidden;
+    }
+
+    /* ================= ENVELOPE OVERLAY (VIDEO 1 & 2 INSPIRED) ================= */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #140306;
+      transition: opacity 1.1s ease, visibility 1.1s ease;
+    }
+
+    #envelope-screen.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-container {
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #4E0D18 0%, #2E060D 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 50px rgba(0,0,0,0.9);
+    }
+
+    /* Embossed floral velvet pattern overlay */
+    .velvet-texture {
+      position: absolute;
+      inset: 0;
+      opacity: 0.25;
+      background-image: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.12) 0%, transparent 45%),
+                        radial-gradient(circle at 75% 75%, rgba(0,0,0,0.4) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Left and Right Scalloped Velvet Flaps */
+    .flap {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 53%;
+      background: linear-gradient(135deg, #59101D 0%, #3B0811 60%, #2B050B 100%);
+      z-index: 10;
+      transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+    }
+
+    .flap-left {
+      left: 0;
+      border-right: 2px solid rgba(229, 196, 123, 0.45);
+      border-top-right-radius: 48% 50%;
+      border-bottom-right-radius: 48% 50%;
+      transform-origin: left center;
+    }
+
+    .flap-right {
+      right: 0;
+      border-left: 2px solid rgba(229, 196, 123, 0.45);
+      border-top-left-radius: 48% 50%;
+      border-bottom-left-radius: 48% 50%;
+      transform-origin: right center;
+    }
+
+    #envelope-screen.opening .flap-left {
+      transform: translateX(-105%) rotateY(35deg);
+    }
+
+    #envelope-screen.opening .flap-right {
+      transform: translateX(105%) rotateY(-35deg);
+    }
+
+    /* Golden light burst from center seam */
+    .seam-glow {
+      position: absolute;
+      width: 6px;
+      height: 100%;
+      background: radial-gradient(circle, #FFF4D2 0%, #E5C47B 45%, transparent 80%);
+      z-index: 9;
+      opacity: 0;
+      transform: scaleX(1);
+      transition: all 1.1s ease;
+      filter: blur(8px);
+    }
+
+    #envelope-screen.opening .seam-glow {
+      opacity: 1;
+      transform: scaleX(65);
+    }
+
+    /* 3D Gold Wax Seal */
+    .wax-seal-btn {
+      position: relative;
+      z-index: 20;
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle at 32% 30%, #F7E1A0 0%, #D4AF37 45%, #9B7732 85%, #6E501A 100%);
+      box-shadow: 
+        0 14px 30px rgba(0, 0, 0, 0.65),
+        inset 0 3px 6px rgba(255, 255, 255, 0.7),
+        inset 0 -4px 8px rgba(72, 48, 8, 0.8),
+        0 0 0 6px rgba(212, 175, 55, 0.22);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+      animation: sealPulse 2.6s infinite ease-in-out;
+    }
+
+    .wax-seal-btn::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(92, 62, 12, 0.55);
+      box-shadow: inset 0 1px 3px rgba(255, 250, 224, 0.6);
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+    }
+
+    #envelope-screen.opening .wax-seal-btn {
+      transform: scale(1.4) rotate(18deg);
+      opacity: 0;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 14px 30px rgba(0,0,0,0.65), 0 0 0 4px rgba(229, 196, 123, 0.25); }
+      50% { box-shadow: 0 16px 38px rgba(229, 196, 123, 0.45), 0 0 0 12px rgba(229, 196, 123, 0.1); }
+    }
+
+    /* ================= FLOATING PETALS ================= */
+    #petals-container {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 45;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -30px;
+      opacity: 0.85;
+      animation: fallPetal linear infinite;
+    }
+
+    @keyframes fallPetal {
+      0% {
+        transform: translateY(-20px) rotate(0deg) translateX(0px);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.85;
+      }
+      90% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg) translateX(35px);
+        opacity: 0;
+      }
+    }
+
+    /* ================= SWAYING LANTERNS ================= */
+    .lantern-sway {
+      transform-origin: top center;
+      animation: swayLantern 4.2s ease-in-out infinite;
+    }
+    .lantern-sway-delay {
+      transform-origin: top center;
+      animation: swayLantern 4.8s ease-in-out infinite reverse;
+    }
+    @keyframes swayLantern {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    /* ================= ORNATE ARCH & GOLD FOIL TEXT ================= */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #8E6924 0%, #D4AF37 45%, #AA8239 75%, #F2D685 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .arch-card {
+      border: 1.5px solid rgba(197, 160, 89, 0.65);
+      border-radius: 210px 210px 28px 28px;
+      background: linear-gradient(180deg, rgba(255, 252, 247, 0.92) 0%, rgba(247, 238, 223, 0.95) 100%);
+      box-shadow: 0 12px 32px rgba(78, 13, 24, 0.08), inset 0 0 0 5px rgba(250, 245, 237, 0.9), inset 0 0 0 6px rgba(197, 160, 89, 0.45);
+    }
+
+    /* ================= SCRATCH CARD STYLING ================= */
+    .scratch-box {
+      position: relative;
+      width: 96px;
+      height: 108px;
+      border-radius: 16px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(145deg, #FFFDF9 0%, #F4E8D4 100%);
+      box-shadow: 0 6px 18px rgba(78, 13, 24, 0.12);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .scratch-canvas.revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ================= SCROLL REVEAL ANIMATION ================= */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #2E060D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A059;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 1. CLOSED BURGUNDY VELVET ENVELOPE SCREEN ================= -->
+  <div id="envelope-screen">
+    <div class="envelope-container">
+      <div class="velvet-texture"></div>
+
+      <!-- Embossed Decorative Floral SVG on Left Flap -->
+      <div class="flap flap-left">
+        <svg class="w-full h-full opacity-35" viewBox="0 0 220 800" fill="none">
+          <circle cx="40" cy="180" r="65" stroke="#E5C47B" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="40" cy="180" r="45" stroke="#E5C47B" stroke-width="0.8"/>
+          <path d="M40 125 C55 150, 80 150, 40 180 C0 150, 25 150, 40 125 Z" stroke="#E5C47B" stroke-width="1"/>
+          <path d="M40 235 C55 210, 80 210, 40 180 C0 210, 25 210, 40 235 Z" stroke="#E5C47B" stroke-width="1"/>
+          <circle cx="60" cy="400" r="85" stroke="#E5C47B" stroke-width="1" stroke-dasharray="3 5"/>
+          <circle cx="40" cy="620" r="65" stroke="#E5C47B" stroke-width="1" stroke-dasharray="4 4"/>
+          <path d="M10 300 Q 110 400 10 500" stroke="#E5C47B" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Embossed Decorative Floral SVG on Right Flap -->
+      <div class="flap flap-right">
+        <svg class="w-full h-full opacity-35" viewBox="0 0 220 800" fill="none">
+          <circle cx="180" cy="180" r="65" stroke="#E5C47B" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="180" cy="180" r="45" stroke="#E5C47B" stroke-width="0.8"/>
+          <path d="M180 125 C195 150, 220 150, 180 180 C140 150, 165 150, 180 125 Z" stroke="#E5C47B" stroke-width="1"/>
+          <path d="M180 235 C195 210, 220 210, 180 180 C140 210, 165 210, 180 235 Z" stroke="#E5C47B" stroke-width="1"/>
+          <circle cx="160" cy="400" r="85" stroke="#E5C47B" stroke-width="1" stroke-dasharray="3 5"/>
+          <circle cx="180" cy="620" r="65" stroke="#E5C47B" stroke-width="1" stroke-dasharray="4 4"/>
+          <path d="M210 300 Q 110 400 210 500" stroke="#E5C47B" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Center Light Burst -->
+      <div class="seam-glow"></div>
+
+      <!-- Top & Bottom Envelope Text -->
+      <div id="envelope-header" class="absolute top-14 z-20 text-center px-6 transition-opacity duration-500">
+        <p class="font-arabic text-2xl text-[#E5C47B] mb-1 tracking-wide">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+        <p class="font-cinzel text-[11px] tracking-[0.28em] text-[#F3E9D8]/80 uppercase">Engagement Invitation</p>
+      </div>
+
+      <!-- Center 3D Metallic Gold Wax Seal -->
+      <button id="open-seal-btn" class="wax-seal-btn" aria-label="Open Invitation">
+        <span class="font-script text-3xl text-[#380810] leading-none drop-shadow-sm">H & N</span>
+        <span class="font-cinzel text-[8px] font-bold tracking-[0.2em] text-[#380810] uppercase mt-1">Tap Seal</span>
+      </button>
+
+      <div id="envelope-footer" class="absolute bottom-14 z-20 text-center px-6 transition-opacity duration-500">
+        <p class="font-script text-3xl text-[#E5C47B]">Md Hussain & Nazia Gani</p>
+        <p class="font-cinzel text-[10px] tracking-[0.25em] text-[#F3E9D8]/75 uppercase mt-2 animate-pulse">Tap the golden wax seal to open</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Rose Petals Overlay -->
+  <div id="petals-container"></div>
+
+  <!-- ================= 2. MAIN INVITATION CARD CONTENT ================= -->
+  <main class="app-frame pb-16">
+
+    <!-- Floating Top Music Bar ("Our Song" inspired by Video 1) -->
+    <div class="sticky top-3 z-40 flex justify-center px-4 pointer-events-none">
+      <button id="music-toggle-top" class="pointer-events-auto flex items-center gap-2 bg-[#4E0D18]/95 backdrop-blur-md text-[#FAF5ED] border border-[#C5A059]/70 px-4 py-1.5 rounded-full shadow-lg text-xs font-cinzel tracking-widest hover:bg-[#6E1625] transition">
+        <span id="music-icon" class="text-[#E5C47B]">♪</span>
+        <span id="music-label">Play Our Song</span>
+      </button>
+    </div>
+
+    <!-- Floating Bottom-Right Pause/Play Button (inspired by Video 2) -->
+    <button id="music-toggle-bottom" aria-label="Toggle Music" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-gradient-to-br from-[#E5C47B] to-[#AA8239] text-[#380810] shadow-xl border border-[#FFF4D2] flex items-center justify-center hover:scale-105 transition">
+      <svg id="bottom-play-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+      <svg id="bottom-pause-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+      </svg>
+    </button>
+
+    <!-- ================= HERO SECTION WITH LANTERNS, ROUND FLOWERS & MUGHAL ARCH ================= -->
+    <section class="relative pt-2 px-4 overflow-hidden">
+      
+      <!-- Top-Left Round Floral Bouquet SVG (Burgundy Roses + Ivory Blossoms + Gold Leaves) -->
+      <svg class="w-40 h-40 absolute -top-4 -left-5 z-10 pointer-events-none" viewBox="0 0 200 200">
+        <!-- Gold botanical stems -->
+        <path d="M20 140 Q 65 115 95 155" stroke="#C5A059" stroke-width="1.5" fill="none"/>
+        <path d="M110 25 Q 115 65 155 75" stroke="#C5A059" stroke-width="1.5" fill="none"/>
+        <ellipse cx="95" cy="155" rx="9" ry="4" transform="rotate(25 95 155)" fill="#D4AF37" opacity="0.8"/>
+        <ellipse cx="155" cy="75" rx="9" ry="4" transform="rotate(-15 155 75)" fill="#D4AF37" opacity="0.8"/>
+        <!-- Sage Leaves -->
+        <ellipse cx="55" cy="115" rx="22" ry="11" transform="rotate(35 55 115)" fill="#3E4E3A"/>
+        <ellipse cx="115" cy="52" rx="22" ry="11" transform="rotate(-25 115 52)" fill="#4D5E48"/>
+        <!-- Round Burgundy Rose 1 -->
+        <g transform="translate(55, 58)">
+          <circle r="34" fill="#4E0D18"/>
+          <circle r="26" fill="#681422"/>
+          <path d="M-18 -8 C-10 -24, 15 -22, 18 -4 C22 14, -8 24, -18 8 Z" fill="#3D0811"/>
+          <path d="M-10 -6 C-4 -14, 10 -12, 10 0 C10 10, -6 12, -10 2 Z" fill="#7D192A"/>
+          <circle r="5" fill="#2E050B"/>
+        </g>
+        <!-- Round Blush / Ivory Blossom -->
+        <g transform="translate(105, 88)">
+          <circle r="21" fill="#F5EBE0"/>
+          <circle r="15" fill="#EBD7C8"/>
+          <circle r="6" fill="#C5A059"/>
+        </g>
+        <!-- Round Secondary Burgundy Rose -->
+        <g transform="translate(36, 108)">
+          <circle r="20" fill="#5C101D"/>
+          <circle r="13" fill="#7A1828"/>
+          <circle r="5" fill="#380810"/>
+        </g>
+        <!-- Baby's breath tiny white dots -->
+        <circle cx="132" cy="65" r="3.5" fill="#FFFDF9"/>
+        <circle cx="138" cy="72" r="2.5" fill="#FFFDF9"/>
+        <circle cx="82" cy="128" r="3.5" fill="#FFFDF9"/>
+        <circle cx="90" cy="134" r="2.5" fill="#FFFDF9"/>
+      </svg>
+
+      <!-- Hanging Golden Mughal Lanterns (Top Right) -->
+      <div class="absolute top-0 right-3 z-10 flex gap-2 pointer-events-none">
+        <!-- Tall Lantern -->
+        <svg class="w-12 h-36 lantern-sway" viewBox="0 0 60 180" fill="none">
+          <line x1="30" y1="0" x2="30" y2="48" stroke="#AA8239" stroke-width="1.5"/>
+          <path d="M22 48 L38 48 L44 62 L16 62 Z" fill="#C5A059"/>
+          <rect x="17" y="62" width="26" height="44" rx="4" fill="#FFF3D1" stroke="#AA8239" stroke-width="2"/>
+          <path d="M23 62 V106 M37 62 V106" stroke="#AA8239" stroke-width="1.2"/>
+          <circle cx="30" cy="84" r="7" fill="#FFBE3B" opacity="0.85"/>
+          <path d="M16 106 L44 106 L34 120 L26 120 Z" fill="#C5A059"/>
+          <circle cx="30" cy="125" r="3" fill="#AA8239"/>
+        </svg>
+        <!-- Shorter Lantern -->
+        <svg class="w-10 h-28 lantern-sway-delay" viewBox="0 0 60 150" fill="none">
+          <line x1="30" y1="0" x2="30" y2="32" stroke="#AA8239" stroke-width="1.5"/>
+          <path d="M22 32 L38 32 L43 44 L17 44 Z" fill="#C5A059"/>
+          <rect x="18" y="44" width="24" height="36" rx="4" fill="#FFF3D1" stroke="#AA8239" stroke-width="2"/>
+          <circle cx="30" cy="62" r="6" fill="#FFBE3B" opacity="0.85"/>
+          <path d="M17 80 L43 80 L33 92 L27 92 Z" fill="#C5A059"/>
+        </svg>
+      </div>
+
+      <!-- Main Mughal Arch Frame -->
+      <div class="arch-card relative mt-8 pt-12 pb-10 px-6 text-center">
+        
+        <!-- Bismillah Calligraphy -->
+        <p class="font-arabic text-2xl sm:text-3xl text-[#4E0D18] mb-2">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+        
+        <!-- Decorative Gold Divider -->
+        <div class="flex items-center justify-center gap-2 mb-4">
+          <span class="h-[1px] w-10 bg-[#C5A059]"></span>
+          <span class="text-[#C5A059] text-xs">✦</span>
+          <span class="h-[1px] w-10 bg-[#C5A059]"></span>
+        </div>
+
+        <p class="font-cinzel text-[11px] tracking-[0.22em] text-[#7A5B24] uppercase font-semibold">
+          Together in Faith • Forever in Love
+        </p>
+
+        <p class="mt-3 text-[15px] italic text-[#4E0D18]/90 leading-relaxed px-2">
+          With the blessings of Almighty Allah and the love of our families, we cordially invite you to the
+        </p>
+
+        <h2 class="font-cinzel text-sm sm:text-base font-bold tracking-[0.2em] text-[#4E0D18] uppercase mt-2 mb-6 inline-block border-y border-[#C5A059]/60 py-1.5 px-4">
+          Engagement Ceremony
+        </h2>
+
+        <!-- GROOM DETAILS -->
+        <div class="mb-2">
+          <h1 class="font-script text-5xl sm:text-[54px] text-[#4E0D18] leading-tight drop-shadow-sm">
+            Md Hussain
+          </h1>
+          <p class="text-xs sm:text-sm text-[#5C3A21] mt-1">
+            Son of <span class="font-semibold text-[#4E0D18]">Md Firoz</span> & <span class="font-semibold text-[#4E0D18]">Sabana Begum</span>
+          </p>
+        </div>
+
+        <!-- Ornate Ampersand -->
+        <div class="flex items-center justify-center gap-3 my-3">
+          <span class="h-[1px] w-14 bg-gradient-to-r from-transparent to-[#C5A059]"></span>
+          <span class="font-script text-3xl text-[#B68D40]">&</span>
+          <span class="h-[1px] w-14 bg-gradient-to-l from-transparent to-[#C5A059]"></span>
+        </div>
+
+        <!-- BRIDE DETAILS -->
+        <div class="mb-6">
+          <h1 class="font-script text-5xl sm:text-[54px] text-[#4E0D18] leading-tight drop-shadow-sm">
+            Nazia Gani
+          </h1>
+          <p class="text-xs sm:text-sm text-[#5C3A21] mt-1">
+            Daughter of <span class="font-semibold text-[#4E0D18]">Naushad Gani</span> & <span class="font-semibold text-[#4E0D18]">Famida Khatoon</span>
+          </p>
+        </div>
+
+        <!-- Bottom Arch Quote -->
+        <div class="pt-3 border-t border-[#C5A059]/40">
+          <p class="font-cinzel text-[10px] tracking-[0.22em] text-[#7A5B24] uppercase">
+            Two Hearts • One Deen • A Lifetime Together
+          </p>
+        </div>
+
+        <!-- Bottom-Right Round Floral Wreath Accent -->
+        <svg class="w-32 h-32 absolute -bottom-5 -right-4 pointer-events-none" viewBox="0 0 160 160">
+          <ellipse cx="95" cy="115" rx="20" ry="9" transform="rotate(-25 95 115)" fill="#3E4E3A"/>
+          <ellipse cx="120" cy="80" rx="18" ry="8" transform="rotate(35 120 80)" fill="#4D5E48"/>
+          <g transform="translate(115, 112)">
+            <circle r="28" fill="#4E0D18"/>
+            <circle r="20" fill="#6E1625"/>
+            <circle r="11" fill="#380810"/>
+          </g>
+          <g transform="translate(82, 128)">
+            <circle r="16" fill="#F5EBE0"/>
+            <circle r="10" fill="#E4C8B8"/>
+            <circle r="4" fill="#C5A059"/>
+          </g>
+          <circle cx="128" cy="68" r="3" fill="#FFFDF9"/>
+          <circle cx="68" cy="112" r="3" fill="#FFFDF9"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ================= 3. INTERACTIVE SCRATCH TO REVEAL THE DATE (VIDEO 2) ================= -->
+    <section class="reveal-section mt-10 px-5 text-center">
+      <div class="bg-[#FFFDF9]/90 border border-[#C5A059]/60 rounded-3xl p-6 shadow-md relative overflow-hidden">
+        <p class="font-cinzel text-[10px] tracking-[0.25em] text-[#8E6924] uppercase">Save The Date</p>
+        <h3 class="font-script text-4xl text-[#4E0D18] mt-1">The Auspicious Day</h3>
+        <p class="text-xs text-[#6E4E37] mt-1 mb-5">✦ Scratch the golden cards below to reveal the date ✦</p>
+
+        <!-- 3 Scratch Cards (Day | Month | Year) -->
+        <div class="flex justify-center gap-3">
+          <!-- Card 1: 02 -->
+          <div class="scratch-box">
+            <div class="w-full h-full flex flex-col items-center justify-center p-2">
+              <span class="font-cinzel text-[9px] tracking-widest text-[#8E6924] uppercase">Day</span>
+              <span class="font-cinzel text-3xl font-bold text-[#4E0D18] my-0.5">02</span>
+              <span class="text-[11px] italic text-[#6E4E37]">Saturday</span>
+            </div>
+            <canvas class="scratch-canvas" data-index="0"></canvas>
+          </div>
+
+          <!-- Card 2: January -->
+          <div class="scratch-box">
+            <div class="w-full h-full flex flex-col items-center justify-center p-2">
+              <span class="font-cinzel text-[9px] tracking-widest text-[#8E6924] uppercase">Month</span>
+              <span class="font-script text-3xl text-[#4E0D18] my-0.5">January</span>
+              <span class="text-[11px] italic text-[#6E4E37]">Insha'Allah</span>
+            </div>
+            <canvas class="scratch-canvas" data-index="1"></canvas>
+          </div>
+
+          <!-- Card 3: 2027 -->
+          <div class="scratch-box">
+            <div class="w-full h-full flex flex-col items-center justify-center p-2">
+              <span class="font-cinzel text-[9px] tracking-widest text-[#8E6924] uppercase">Year</span>
+              <span class="font-cinzel text-2xl font-bold text-[#4E0D18] my-1">2027</span>
+              <span class="text-[11px] italic text-[#6E4E37]">7:00 PM Onwards</span>
+            </div>
+            <canvas class="scratch-canvas" data-index="2"></canvas>
+          </div>
+        </div>
+
+        <!-- Quick Tap-to-Reveal All Button (useful for recording clean video) -->
+        <button id="reveal-all-btn" class="mt-4 text-[11px] font-cinzel tracking-widest text-[#8E6924] underline hover:text-[#4E0D18] transition">
+          Tap here to reveal all
+        </button>
+
+        <!-- Live Countdown Timer (Video 1 & 2) -->
+        <div class="mt-6 pt-5 border-t border-[#C5A059]/35">
+          <p class="font-cinzel text-[10px] tracking-[0.22em] text-[#5C3A21] uppercase mb-3">Counting Down To The Celebration</p>
+          <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto">
+            <div class="bg-[#4E0D18] text-[#FAF5ED] rounded-xl py-2.5 px-1 border border-[#C5A059]">
+              <div id="cd-days" class="font-cinzel text-xl font-bold text-[#E5C47B]">00</div>
+              <div class="text-[9px] uppercase tracking-wider opacity-80">Days</div>
+            </div>
+            <div class="bg-[#4E0D18] text-[#FAF5ED] rounded-xl py-2.5 px-1 border border-[#C5A059]">
+              <div id="cd-hours" class="font-cinzel text-xl font-bold text-[#E5C47B]">00</div>
+              <div class="text-[9px] uppercase tracking-wider opacity-80">Hours</div>
+            </div>
+            <div class="bg-[#4E0D18] text-[#FAF5ED] rounded-xl py-2.5 px-1 border border-[#C5A059]">
+              <div id="cd-mins" class="font-cinzel text-xl font-bold text-[#E5C47B]">00</div>
+              <div class="text-[9px] uppercase tracking-wider opacity-80">Mins</div>
+            </div>
+            <div class="bg-[#4E0D18] text-[#FAF5ED] rounded-xl py-2.5 px-1 border border-[#C5A059]">
+              <div id="cd-secs" class="font-cinzel text-xl font-bold text-[#E5C47B]">00</div>
+              <div class="text-[9px] uppercase tracking-wider opacity-80">Secs</div>
+            </div>
+          </div>
+
+          <!-- Add to Calendar Button (Video 1) -->
+          <button id="add-calendar-btn" class="mt-5 inline-flex items-center gap-2 bg-gradient-to-r from-[#4E0D18] to-[#6E1625] text-[#FAF5ED] border border-[#C5A059] px-5 py-2.5 rounded-full text-xs font-cinzel tracking-widest shadow-md hover:scale-105 transition">
+            <span>📅</span>
+            <span>Add to Calendar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. CEREMONY TIMELINE / FESTIVITIES (VIDEO 1 & 2) ================= -->
+    <section class="reveal-section mt-10 px-5">
+      <div class="text-center mb-6">
+        <p class="font-cinzel text-[10px] tracking-[0.25em] text-[#8E6924] uppercase">Programme Schedule</p>
+        <h3 class="font-script text-4xl text-[#4E0D18] mt-1">Ceremony Timeline</h3>
+      </div>
+
+      <div class="relative bg-[#FFFDF9]/90 border border-[#C5A059]/60 rounded-3xl p-6 shadow-md">
+        <!-- Vertical Golden Center Line -->
+        <div class="absolute left-1/2 top-8 bottom-8 w-[1.5px] bg-gradient-to-b from-transparent via-[#C5A059] to-transparent -translate-x-1/2"></div>
+
+        <!-- Timeline Item 1 -->
+        <div class="relative flex items-center justify-between mb-7">
+          <div class="w-[43%] text-right pr-3">
+            <span class="font-cinzel text-xs font-bold text-[#8E6924]">7:00 PM</span>
+            <h4 class="font-semibold text-base text-[#4E0D18]">Guests Arrival</h4>
+            <p class="text-xs text-[#6E4E37]">Welcome &amp; Refreshments</p>
+          </div>
+          <div class="z-10 w-8 h-8 rounded-full bg-[#4E0D18] border-2 border-[#E5C47B] flex items-center justify-center text-[#E5C47B] text-xs shadow">
+            ✦
+          </div>
+          <div class="w-[43%] pl-3">
+            <span class="inline-block text-[10px] font-cinzel px-2.5 py-1 rounded-full bg-[#F3E9D8] text-[#4E0D18] border border-[#C5A059]/40">Mabrook Banquet</span>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="relative flex items-center justify-between mb-7">
+          <div class="w-[43%] text-right pr-3">
+            <span class="inline-block text-[10px] font-cinzel px-2.5 py-1 rounded-full bg-[#4E0D18] text-[#E5C47B]">Main Event</span>
+          </div>
+          <div class="z-10 w-8 h-8 rounded-full bg-[#4E0D18] border-2 border-[#E5C47B] flex items-center justify-center text-[#E5C47B] text-xs shadow">
+            💍
+          </div>
+          <div class="w-[43%] pl-3">
+            <span class="font-cinzel text-xs font-bold text-[#8E6924]">8:00 PM</span>
+            <h4 class="font-semibold text-base text-[#4E0D18]">Ring Ceremony</h4>
+            <p class="text-xs text-[#6E4E37]">Exchange of Rings &amp; Blessings</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="relative flex items-center justify-between mb-7">
+          <div class="w-[43%] text-right pr-3">
+            <span class="font-cinzel text-xs font-bold text-[#8E6924]">9:00 PM</span>
+            <h4 class="font-semibold text-base text-[#4E0D18]">Royal Daawat</h4>
+            <p class="text-xs text-[#6E4E37]">Grand Dinner Feast</p>
+          </div>
+          <div class="z-10 w-8 h-8 rounded-full bg-[#4E0D18] border-2 border-[#E5C47B] flex items-center justify-center text-[#E5C47B] text-xs shadow">
+            🍽️
+          </div>
+          <div class="w-[43%] pl-3">
+            <span class="inline-block text-[10px] font-cinzel px-2.5 py-1 rounded-full bg-[#F3E9D8] text-[#4E0D18] border border-[#C5A059]/40">Banquet Hall</span>
+          </div>
+        </div>
+
+        <!-- Timeline Item 4 -->
+        <div class="relative flex items-center justify-between">
+          <div class="w-[43%] text-right pr-3">
+            <span class="inline-block text-[10px] font-cinzel px-2.5 py-1 rounded-full bg-[#F3E9D8] text-[#4E0D18] border border-[#C5A059]/40">With Family</span>
+          </div>
+          <div class="z-10 w-8 h-8 rounded-full bg-[#4E0D18] border-2 border-[#E5C47B] flex items-center justify-center text-[#E5C47B] text-xs shadow">
+            🤲
+          </div>
+          <div class="w-[43%] pl-3">
+            <span class="font-cinzel text-xs font-bold text-[#8E6924]">10:30 PM</span>
+            <h4 class="font-semibold text-base text-[#4E0D18]">Dua &amp; Farewell</h4>
+            <p class="text-xs text-[#6E4E37]">Prayers for the Couple</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. DRESS CODE & RECOMMENDED SHADES (VIDEO 2) ================= -->
+    <section class="reveal-section mt-10 px-5 text-center">
+      <div class="bg-[#FFFDF9]/90 border border-[#C5A059]/60 rounded-3xl p-6 shadow-md">
+        <p class="font-cinzel text-[10px] tracking-[0.25em] text-[#8E6924] uppercase">Attire Guide</p>
+        <h3 class="font-script text-4xl text-[#4E0D18] mt-1">Dress Code</h3>
+        <p class="text-sm text-[#5C3A21] mt-2 leading-relaxed">
+          We kindly invite our guests to grace the occasion in <span class="font-semibold text-[#4E0D18]">Traditional & Festive Ethnic Attire</span>.
+        </p>
+
+        <p class="font-cinzel text-[10px] tracking-[0.2em] text-[#8E6924] uppercase mt-5 mb-3">Recommended Colour Palette</p>
+        <div class="flex justify-center items-center gap-3">
+          <div class="flex flex-col items-center">
+            <span class="w-9 h-9 rounded-full bg-[#4E0D18] border-2 border-[#C5A059] shadow"></span>
+            <span class="text-[10px] mt-1 text-[#5C3A21]">Burgundy</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span class="w-9 h-9 rounded-full bg-[#D4AF37] border-2 border-[#FFFDF9] shadow"></span>
+            <span class="text-[10px] mt-1 text-[#5C3A21]">Gold</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span class="w-9 h-9 rounded-full bg-[#F5EBE0] border-2 border-[#C5A059] shadow"></span>
+            <span class="text-[10px] mt-1 text-[#5C3A21]">Ivory</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span class="w-9 h-9 rounded-full bg-[#D9A7B0] border-2 border-[#FFFDF9] shadow"></span>
+            <span class="text-[10px] mt-1 text-[#5C3A21]">Blush</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span class="w-9 h-9 rounded-full bg-[#2F4838] border-2 border-[#C5A059] shadow"></span>
+            <span class="text-[10px] mt-1 text-[#5C3A21]">Emerald</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. THE VENUE & GOOGLE MAPS NAVIGATION (VIDEO 1 & 2) ================= -->
+    <section class="reveal-section mt-10 px-5 text-center">
+      <div class="bg-[#FFFDF9]/90 border border-[#C5A059]/60 rounded-3xl p-6 shadow-md">
+        <p class="font-cinzel text-[10px] tracking-[0.25em] text-[#8E6924] uppercase">Find Your Way</p>
+        <h3 class="font-script text-4xl text-[#4E0D18] mt-1">The Venue</h3>
+
+        <!-- Illustrated Map Card (Inspired by Video 1) -->
+        <div class="relative mt-4 mb-5 h-44 rounded-2xl overflow-hidden border border-[#C5A059]/70 bg-[#F3E9D8]">
+          <svg class="w-full h-full" viewBox="0 0 400 180" fill="none">
+            <!-- Map Grid & Blocks -->
+            <rect width="400" height="180" fill="#F4ECDE"/>
+            <path d="M0 45 L400 75 M0 135 L400 115 M110 0 L135 180 M290 0 L265 180" stroke="#E2D3B8" stroke-width="10"/>
+            <!-- Highlighted Route to Venue -->
+            <path d="M55 155 Q 130 125 145 95 T 215 78" stroke="#4E0D18" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+            <circle cx="55" cy="155" r="5" fill="#8E6924"/>
+            <text x="38" y="172" fill="#6E4E37" font-size="10" font-family="Cinzel">Kolkata</text>
+            <text x="245" y="135" fill="#8E6924" font-size="10" font-family="Cinzel">Topsia Rd</text>
+          </svg>
+
+          <!-- Animated Golden Pin -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-3/4 flex flex-col items-center">
+            <div class="bg-[#4E0D18] text-[#E5C47B] text-[10px] font-cinzel px-3 py-1 rounded-full shadow-lg border border-[#C5A059] mb-1 whitespace-nowrap">
+              Mabrook Banquet
+            </div>
+            <div class="w-8 h-8 rounded-full bg-[#C5A059] text-[#380810] flex items-center justify-center shadow-md animate-bounce font-bold">
+              📍
+            </div>
+          </div>
+        </div>
+
+        <h4 class="font-cinzel text-lg font-bold text-[#4E0D18]">Mabrook Banquet</h4>
+        <p id="venue-address-text" class="text-sm text-[#5C3A21] mt-1 leading-relaxed px-2">
+          71/10, Topsia Rd, Topsia, Kolkata, West Bengal 700046
+        </p>
+
+        <!-- Action Buttons: Get Directions & Copy Address (Exact Video 1 Options) -->
+        <div class="flex flex-wrap justify-center gap-3 mt-5">
+          <a href="https://www.google.com/maps/search/?api=1&query=Mabrook+Banquet+71%2F10+Topsia+Rd+Topsia+Kolkata+West+Bengal+700046" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 bg-[#4E0D18] text-[#FAF5ED] border border-[#C5A059] px-4 py-2.5 rounded-full text-xs font-cinzel tracking-wider shadow hover:bg-[#6E1625] transition">
+            <span>🧭</span>
+            <span>Get Directions</span>
+          </a>
+
+          <button id="copy-address-btn" class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 bg-[#FAF5ED] text-[#4E0D18] border border-[#C5A059] px-4 py-2.5 rounded-full text-xs font-cinzel tracking-wider shadow-sm hover:bg-[#F3E9D8] transition">
+            <span>📋</span>
+            <span id="copy-btn-label">Copy Address</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. RSVP & BLESSINGS SECTION ================= -->
+    <section class="reveal-section mt-10 px-5 text-center">
+      <div class="bg-gradient-to-b from-[#4E0D18] to-[#32060E] text-[#FAF5ED] border border-[#C5A059] rounded-3xl p-6 shadow-xl">
+        <p class="font-cinzel text-[10px] tracking-[0.25em] text-[#E5C47B] uppercase">Kindly Respond</p>
+        <h3 class="font-script text-4xl text-[#FAF5ED] mt-1">RSVP &amp; Blessings</h3>
+        <p class="text-xs text-[#F3E9D8]/80 mt-1 mb-4">Your presence and duas will make our celebration complete</p>
+
+        <form id="rsvp-form" class="space-y-3 text-left">
+          <input type="text" id="guest-name" required placeholder="Your Full Name" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF5ED]/10 border border-[#C5A059]/60 text-[#FAF5ED] placeholder-[#F3E9D8]/50 text-sm focus:outline-none focus:border-[#E5C47B]" />
+          <input type="text" id="guest-relation" required placeholder="Relation / Side (e.g., Family, Groom's Friend, Bride's Relative)" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF5ED]/10 border border-[#C5A059]/60 text-[#FAF5ED] placeholder-[#F3E9D8]/50 text-sm focus:outline-none focus:border-[#E5C47B]" />
+          <textarea id="guest-blessing" rows="3" required placeholder="Write your warm blessing or dua for Md Hussain & Nazia Gani..." class="w-full px-4 py-2.5 rounded-xl bg-[#FAF5ED]/10 border border-[#C5A059]/60 text-[#FAF5ED] placeholder-[#F3E9D8]/50 text-sm focus:outline-none focus:border-[#E5C47B]"></textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-status="Joyfully Attending" class="rsvp-choice active-choice py-2 px-3 rounded-xl border border-[#E5C47B] bg-[#C5A059] text-[#380810] font-cinzel text-[11px] font-bold tracking-wider transition">
+              ✓ Will Attend
+            </button>
+            <button type="button" data-status="Sending Warm Duas" class="rsvp-choice py-2 px-3 rounded-xl border border-[#C5A059]/50 bg-transparent text-[#FAF5ED] font-cinzel text-[11px] tracking-wider transition">
+              ♥ Send Blessing
+            </button>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-full bg-gradient-to-r from-[#E5C47B] to-[#C5A059] text-[#380810] font-cinzel text-xs font-bold tracking-widest uppercase shadow-md hover:opacity-95 transition">
+            Send Blessing on WhatsApp
+          </button>
+        </form>
+
+        <div id="rsvp-confirmation" class="hidden mt-4 p-3 rounded-xl bg-[#FAF5ED]/10 border border-[#E5C47B]/50 text-xs text-[#E5C47B]"></div>
+        <div id="blessing-preview-card" class="hidden mt-3 p-4 rounded-2xl bg-[#FAF5ED]/10 border border-[#C5A059]/60 text-left">
+          <div class="flex items-center justify-between text-[11px] font-cinzel text-[#E5C47B]">
+            <span id="preview-guest-name" class="font-bold"></span>
+            <span id="preview-guest-relation" class="italic text-[#F3E9D8]/80"></span>
+          </div>
+          <p id="preview-guest-blessing" class="text-xs text-[#FAF5ED]/95 mt-2 italic leading-relaxed"></p>
+        </div>
+
+        <!-- Closing Dua -->
+        <div class="mt-7 pt-5 border-t border-[#C5A059]/30">
+          <p class="font-arabic text-xl text-[#E5C47B] mb-1">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا</p>
+          <p class="text-xs italic text-[#F3E9D8]/85 leading-relaxed">
+            “May Allah bless this union, shower His mercy upon Md Hussain & Nazia Gani, and fill their lives with endless love, peace, and barakah.”
+          </p>
+          <p class="font-cinzel text-[10px] tracking-[0.22em] text-[#C5A059] uppercase mt-4">
+            With Warm Regards • Firoz & Gani Families
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-[#380810] text-[#E5C47B] border border-[#C5A059] px-5 py-2 rounded-full text-xs font-cinzel tracking-wider shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Address Copied!
+  </div>
+
+  <script>
+    /* ================= 1. ENVELOPE OPENING & PETALS ================= */
+    const envelopeScreen = document.getElementById('envelope-screen');
+    const openSealBtn = document.getElementById('open-seal-btn');
+    const envelopeHeader = document.getElementById('envelope-header');
+    const envelopeFooter = document.getElementById('envelope-footer');
+
+    openSealBtn.addEventListener('click', () => {
+      envelopeHeader.style.opacity = '0';
+      envelopeFooter.style.opacity = '0';
+      envelopeScreen.classList.add('opening');
+      startRomanticMusic();
+
+      setTimeout(() => {
+        envelopeScreen.classList.add('opened');
+        spawnPetals();
+      }, 1150);
+    });
+
+    function spawnPetals() {
+      const container = document.getElementById('petals-container');
+      const colors = ['#6E1625', '#8C1D30', '#D9A7B0', '#D4AF37'];
+      for (let i = 0; i < 22; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        const size = 10 + Math.random() * 10;
+        const color = colors[i % colors.length];
+        petal.style.left = Math.random() * 100 + '%';
+        petal.style.animationDuration = (6 + Math.random() * 7) + 's';
+        petal.style.animationDelay = (Math.random() * 5) + 's';
+        petal.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path d="M12 2C7 7 4 12 12 22C20 12 17 7 12 2Z" fill="${color}"/></svg>`;
+        container.appendChild(petal);
+      }
+    }
+
+    /* ================= 2. SOFT ROMANTIC SYNTHESIZED INSTRUMENTAL (WEB AUDIO API) ================= */
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyInterval = null;
+
+    const topMusicBtn = document.getElementById('music-toggle-top');
+    const musicLabel = document.getElementById('music-label');
+    const bottomMusicBtn = document.getElementById('music-toggle-bottom');
+    const playIcon = document.getElementById('bottom-play-icon');
+    const pauseIcon = document.getElementById('bottom-pause-icon');
+
+    function updateMusicUI() {
+      if (isPlaying) {
+        musicLabel.textContent = 'Our Song Playing';
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+      } else {
+        musicLabel.textContent = 'Play Our Song';
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+      }
+    }
+
+    function playNote(freq, duration) {
+      if (!audioCtx || !isPlaying) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function startRomanticMusic() {
+      if (isPlaying) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        isPlaying = true;
+        updateMusicUI();
+
+        // Gentle romantic arpeggio notes (D Major / B Minor soothing wedding melody)
+        const notes = [293.66, 369.99, 440.00, 587.33, 554.37, 440.00, 369.99, 329.63, 246.94, 369.99, 493.88, 440.00];
+        let step = 0;
+        playNote(notes[0], 1.8);
+        melodyInterval = setInterval(() => {
+          step = (step + 1) % notes.length;
+          playNote(notes[step], 1.8);
+        }, 900);
+      } catch (e) {
+        console.warn('Audio autoplay blocked until user gesture');
+      }
+    }
+
+    function stopRomanticMusic() {
+      isPlaying = false;
+      clearInterval(melodyInterval);
+      updateMusicUI();
+    }
+
+    function toggleMusic() {
+      if (isPlaying) stopRomanticMusic();
+      else startRomanticMusic();
+    }
+
+    topMusicBtn.addEventListener('click', toggleMusic);
+    bottomMusicBtn.addEventListener('click', toggleMusic);
+
+    /* ================= 3. SCRATCH TO REVEAL DATE CANVASES ================= */
+    const canvases = document.querySelectorAll('.scratch-canvas');
+    canvases.forEach((canvas) => {
+      const ctx = canvas.getContext('2d');
+      canvas.width = 192;
+      canvas.height = 216;
+
+      // Rich Gold Foil Gradient
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#DFBE6F');
+      grad.addColorStop(0.5, '#B68D40');
+      grad.addColorStop(1, '#E8CC84');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Decorative Sparkle Dots on Foil
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.font = 'bold 22px Cinzel, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✦', canvas.width / 2, canvas.height / 2 + 8);
+
+      let isDrawing = false;
+
+      function scratch(e) {
+        if (!isDrawing) return;
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const x = ((clientX - rect.left) / rect.width) * canvas.width;
+        const y = ((clientY - rect.top) / rect.height) * canvas.height;
+
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 26, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+      canvas.addEventListener('mousemove', scratch);
+      window.addEventListener('mouseup', () => { isDrawing = false; });
+
+      canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: true });
+      canvas.addEventListener('touchmove', scratch, { passive: true });
+      canvas.addEventListener('touchend', () => { isDrawing = false; });
+    });
+
+    document.getElementById('reveal-all-btn').addEventListener('click', () => {
+      canvases.forEach(c => c.classList.add('revealed'));
+    });
+
+    /* ================= 4. LIVE COUNTDOWN TIMER (02 JANUARY 2027) ================= */
+    const targetDate = new Date('January 2, 2027 19:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* ================= 5. ADD TO CALENDAR (.ICS DOWNLOAD) ================= */
+    document.getElementById('add-calendar-btn').addEventListener('click', () => {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Md Hussain & Nazia Gani Engagement//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20270102T133000Z',
+        'DTEND:20270102T173000Z',
+        'SUMMARY:Engagement Ceremony - Md Hussain & Nazia Gani',
+        'DESCRIPTION:Engagement Ceremony of Md Hussain (S/o Md Firoz & Sabana Begum) and Nazia Gani (D/o Naushad Gani & Famida Khatoon).',
+        'LOCATION:Mabrook Banquet, 71/10, Topsia Rd, Topsia, Kolkata, West Bengal 700046',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'Hussain_Nazia_Engagement.ics');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Calendar Event Downloaded!');
+    });
+
+    /* ================= 6. COPY VENUE ADDRESS ================= */
+    /* ================= 7. INTERACTIVE RSVP & WHATSAPP BLESSING FORM ================= */
+    const WHATSAPP_NUMBER = '918420054779';
+    let selectedStatus = 'Joyfully Attending';
+    const choiceBtns = document.querySelectorAll('.rsvp-choice');
+
+    choiceBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        choiceBtns.forEach(b => {
+          b.classList.remove('bg-[#C5A059]', 'text-[#380810]', 'font-bold');
+          b.classList.add('bg-transparent', 'text-[#FAF5ED]');
+        });
+        btn.classList.remove('bg-transparent', 'text-[#FAF5ED]');
+        btn.classList.add('bg-[#C5A059]', 'text-[#380810]', 'font-bold');
+        selectedStatus = btn.dataset.status;
+      });
+    });
+
+    document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const relation = document.getElementById('guest-relation').value.trim();
+      const blessing = document.getElementById('guest-blessing').value.trim();
+      if (!name || !relation || !blessing) return;
+
+      const message = [
+        'Assalamu Alaikum / Warm Greetings,',
+        '',
+        'Blessing for the Engagement Ceremony of *Md Hussain & Nazia Gani*',
+        'Date: 2 January 2027 (7:00 PM Onwards)',
+        'Venue: Mabrook Banquet, 71/10, Topsia Rd, Topsia, Kolkata, West Bengal 700046',
+        '',
+        `Guest Name: ${name}`,
+        `Relation / Side: ${relation}`,
+        `Response: ${selectedStatus}`,
+        `Blessing / Dua: "${blessing}"`
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      const conf = document.getElementById('rsvp-confirmation');
+      conf.textContent = `JazakAllah Khair, ${name}! WhatsApp has been opened to send your blessing to +91 84200 54779.`;
+      conf.classList.remove('hidden');
+
+      const previewCard = document.getElementById('blessing-preview-card');
+      document.getElementById('preview-guest-name').textContent = `${name} • ${selectedStatus}`;
+      document.getElementById('preview-guest-relation').textContent = relation;
+      document.getElementById('preview-guest-blessing').textContent = `“${blessing}”`;
+      previewCard.classList.remove('hidden');
+
+      showToast('Opening WhatsApp for +91 84200 54779...');
+      document.getElementById('rsvp-form').reset();
+    });
+
+    /* ================= 8. SCROLL REVEAL OBSERVER ================= */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-section').forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>
